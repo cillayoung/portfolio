@@ -1,0 +1,65 @@
+/* Change the whole look from here */
+:root {
+  --bg: #000;
+  --text: #fff;
+  --link: #c9c9c9;
+  --size: 14px;
+  --name: 20px;
+  --line: 1.2em;          /* one line of body text */
+  --section: 2.4em;       /* gap between sections: two lines */
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--size)/1.2 var(--sans);
+  letter-spacing: -0.018em;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+  padding: 16px;
+}
+.name { font-size: var(--name); line-height: 1.4; }
+h1, h2 { font: inherit; }
+h1 { margin-top: 24px; }
+h2, .title { font-style: italic; }
+h2 { margin-bottom: var(--line); }
+h2::after { content: " \2013"; }
+section { max-width: 600px; margin-top: var(--section); }
+ul { list-style: none; }
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--text); }
+a:focus-visible { outline: 1px solid var(--text); outline-offset: 3px; }
+
+.shows li + li { margin-top: var(--line); }
+.shows span { display: block; }
+
+/* Project pages */
+.name a { color: var(--text); }
+.about { max-width: 600px; }
+.about h1 { font-style: italic; margin-bottom: var(--line); }
+.about h1::after { content: " \2013"; }
+.about p + p { margin-top: var(--line); }
+
+/* Each .row sits side by side at equal height, without cropping.
+   --r is one item's width / height; --sum is the total for the row. */
+.media { --gap: 8px; margin-top: var(--section); }
+.row {
+  display: flex;
+  gap: var(--gap);
+  max-width: min(1200px, calc(88vh * var(--sum)));
+}
+.row + .row { margin-top: var(--gap); }
+.row > * {
+  flex: var(--r) 1 0;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--r);
+  display: block;
+}
+@media (max-width: 600px) {
+  /* Rows of three or more become two columns */
+  .row:has(> :nth-child(3)) { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .row > :nth-child(n+3):last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
